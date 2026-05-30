@@ -1,0 +1,14 @@
+@"
+8.8.8.8
+1.2.3.4
+malicious-domain.com
+evil-login.net
+http://evil-site.com/login
+44d88612fea8a8f36de82e1278abb02f
+"@ | Set-Content data\feeds\sample_feed.txt
+8.8.8.8
+8.8.8.8
+8.8.8.8
+
+malicious-domain.com
+malicious-domain.com
