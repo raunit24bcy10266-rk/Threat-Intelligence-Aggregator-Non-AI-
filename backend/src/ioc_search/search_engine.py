@@ -1,5 +1,5 @@
 import re
-
+from src.validators.ip_validator import IPValidator
 
 class IOCSearchEngine:
 
