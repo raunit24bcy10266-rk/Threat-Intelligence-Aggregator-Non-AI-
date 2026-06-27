@@ -1,18 +1,22 @@
 import { useState } from "react";
-import axios from "axios";
+import API from "../api";
 
 export default function IOCSearch() {
 
   const [indicator, setIndicator] = useState("");
-
   const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const searchIOC = async () => {
 
+    if (!indicator) return;
+
+    setLoading(true);
+
     try {
 
-      const response = await axios.post(
-        "http://127.0.0.1:8000/search",
+      const response = await API.post(
+        "/search",
         {
           indicator: indicator
         }
@@ -23,6 +27,14 @@ export default function IOCSearch() {
     } catch (error) {
 
       console.error(error);
+
+      alert(
+        "Unable to fetch threat intelligence."
+      );
+
+    } finally {
+
+      setLoading(false);
 
     }
   };
@@ -38,7 +50,7 @@ export default function IOCSearch() {
 
         <input
           type="text"
-          placeholder="Enter IOC..."
+          placeholder="Enter IP, Domain, URL or Hash"
           className="bg-slate-800 p-3 rounded w-96"
           value={indicator}
           onChange={(e) =>
@@ -55,6 +67,12 @@ export default function IOCSearch() {
 
       </div>
 
+      {loading && (
+        <p>
+          Searching...
+        </p>
+      )}
+
       {result && (
 
         <div className="bg-slate-800 p-5 rounded-xl w-96">
@@ -64,32 +82,37 @@ export default function IOCSearch() {
           </h2>
 
           <p>
-            <strong>Indicator:</strong>
-            {" "}
+            <strong>
+              Indicator:
+            </strong>{" "}
             {result.indicator}
           </p>
 
           <p>
-            <strong>Type:</strong>
-            {" "}
+            <strong>
+              Type:
+            </strong>{" "}
             {result.type}
           </p>
 
           <p>
-            <strong>Severity:</strong>
-            {" "}
+            <strong>
+              Severity:
+            </strong>{" "}
             {result.severity}
           </p>
 
           <p>
-            <strong>Sources:</strong>
-            {" "}
+            <strong>
+              Sources:
+            </strong>{" "}
             {result.sources_found}
           </p>
 
           <p>
-            <strong>Category:</strong>
-            {" "}
+            <strong>
+              Category:
+            </strong>{" "}
             {result.category}
           </p>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../api";
 
 import MetricCard from "../components/MetricCard";
 
@@ -9,22 +9,22 @@ export default function Dashboard() {
 
   useEffect(() => {
 
-    axios
-      .get("http://127.0.0.1:8000/stats")
+    API.get("/stats")
       .then((response) => {
         setStats(response.data);
+      })
+      .catch((error) => {
+        console.error(error);
       });
 
   }, []);
 
   if (!stats) {
-
     return (
-      <div className="text-white">
-        Loading...
+      <div className="text-white text-xl">
+        Loading Dashboard...
       </div>
     );
-
   }
 
   return (

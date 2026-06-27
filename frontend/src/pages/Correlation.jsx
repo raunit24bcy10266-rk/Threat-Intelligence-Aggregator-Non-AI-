@@ -1,90 +1,98 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../api";
 
 export default function Correlation() {
 
-  const [results, setResults] = useState([]);
+    const [data, setData] = useState([]);
 
-  useEffect(() => {
+    useEffect(() => {
 
-    axios
-      .get("http://127.0.0.1:8000/correlate")
-      .then((response) => {
-        setResults(response.data);
-      });
+        API.get("/correlate")
+            .then((response) => {
+                setData(response.data);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
 
-  }, []);
+    }, []);
 
-  return (
-    <div className="text-white">
+    return (
+        <div className="text-white">
 
-      <h1 className="text-3xl mb-6">
-        Correlation Engine
-      </h1>
+            <h1 className="text-3xl mb-6">
+                Correlation Engine
+            </h1>
 
-      <table className="w-full bg-slate-800 rounded-xl">
+            <div className="bg-slate-800 rounded-xl overflow-hidden">
 
-        <thead>
+                <table className="w-full">
 
-          <tr className="text-left">
+                    <thead className="bg-slate-700">
+                        <tr>
+                            <th className="p-4 text-left">
+                                Indicator
+                            </th>
 
-            <th className="p-4">
-              Indicator
-            </th>
+                            <th className="p-4 text-left">
+                                Occurrences
+                            </th>
 
-            <th className="p-4">
-              Occurrences
-            </th>
+                            <th className="p-4 text-left">
+                                Severity
+                            </th>
+                        </tr>
+                    </thead>
 
-            <th className="p-4">
-              Severity
-            </th>
+                    <tbody>
 
-          </tr>
+                        {data.map((item, index) => (
 
-        </thead>
+                            <tr
+                                key={index}
+                                className="border-b border-slate-700"
+                            >
 
-        <tbody>
+                                <td className="p-4">
+                                    {item.indicator}
+                                </td>
 
-          {results.map((item, index) => (
+                                <td className="p-4">
+                                    {item.count}
+                                </td>
 
-            <tr
-              key={index}
-              className="border-t border-slate-700"
-            >
+                                <td className="p-4">
 
-              <td className="p-4">
-                {item.indicator}
-              </td>
+                                    {item.severity === "HIGH" && (
+                                        <span className="text-red-500">
+                                            HIGH
+                                        </span>
+                                    )}
 
-              <td className="p-4">
-                {item.occurrences}
-              </td>
+                                    {item.severity === "MEDIUM" && (
+                                        <span className="text-yellow-500">
+                                            MEDIUM
+                                        </span>
+                                    )}
 
-              <td className="p-4">
+                                    {item.severity === "LOW" && (
+                                        <span className="text-green-500">
+                                            LOW
+                                        </span>
+                                    )}
 
-                <span
-                  className={
-                    item.severity === "HIGH"
-                      ? "text-red-400"
-                      : item.severity === "MEDIUM"
-                      ? "text-yellow-400"
-                      : "text-green-400"
-                  }
-                >
-                  {item.severity}
-                </span>
+                                </td>
 
-              </td>
+                            </tr>
 
-            </tr>
+                        ))}
 
-          ))}
+                    </tbody>
 
-        </tbody>
+                </table>
 
-      </table>
+            </div>
 
-    </div>
-  );
+        </div>
+    );
 }
